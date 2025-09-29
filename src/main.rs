@@ -6,9 +6,9 @@ fn sequences_with_sum(target_sum: usize, length: usize, max_val: usize) -> Vec<V
         }
     } else {
         for next_digit in 0..=max_val.min(target_sum) {
-            for mut combo in sequences_with_sum(target_sum - next_digit, length - 1, max_val) {
-                combo.insert(0, next_digit);
-                results.push(combo);
+            for mut seq in sequences_with_sum(target_sum - next_digit, length - 1, max_val) {
+                seq.insert(0, next_digit);
+                results.push(seq);
             }
         }
     }
