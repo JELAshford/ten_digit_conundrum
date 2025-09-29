@@ -43,7 +43,6 @@ fn main() {
                 println!("Found: {}", digits.iter().fold(0, |acc, &d| acc * 10 + d));
             }
         });
-    println!("{:?}", sequences_with_sum(5, 3, 2));
 }
 
 #[cfg(test)]
