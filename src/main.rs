@@ -15,8 +15,7 @@ fn main() {
         .multi_cartesian_product()
         .for_each(|digits| {
             if verify_number(&digits) {
-                let number = digits.iter().fold(0, |acc, &d| acc * 10 + d);
-                println!("Found valid number: {}", number);
+                println!("Found: {}", digits.iter().fold(0, |acc, &d| acc * 10 + d));
             }
         });
 }
