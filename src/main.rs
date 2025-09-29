@@ -1,4 +1,19 @@
-use itertools::{repeat_n, Itertools};
+fn sequences_with_sum(target_sum: usize, length: usize, max_val: usize) -> Vec<Vec<usize>> {
+    let mut results = Vec::new();
+    if length == 1 {
+        if target_sum <= max_val {
+            results.push(vec![target_sum]);
+        }
+    } else {
+        for next_digit in 0..=max_val.min(target_sum) {
+            for mut combo in sequences_with_sum(target_sum - next_digit, length - 1, max_val) {
+                combo.insert(0, next_digit);
+                results.push(combo);
+            }
+        }
+    }
+    results
+}
 
 #[derive(Default)]
 struct DigitVerifier {
@@ -21,14 +36,14 @@ impl DigitVerifier {
 
 fn main() {
     let mut verifier = DigitVerifier::default();
-
-    repeat_n(0..=6, 10)
-        .multi_cartesian_product()
+    sequences_with_sum(10, 10, 9)
+        .into_iter()
         .for_each(|digits| {
             if verifier.verify(&digits) {
                 println!("Found: {}", digits.iter().fold(0, |acc, &d| acc * 10 + d));
             }
         });
+    println!("{:?}", sequences_with_sum(5, 3, 2));
 }
 
 #[cfg(test)]
