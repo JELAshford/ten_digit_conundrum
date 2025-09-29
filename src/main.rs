@@ -1,24 +1,17 @@
-use std::collections::HashMap;
 use itertools::Itertools;
 use rayon::prelude::*;
 
 fn verify_number(number: usize) -> bool {
     let formatted_number = format!("{:0>10}", number);
     // Extract the true and expected digit counts from the number
-    let mut true_counts: HashMap<usize, u32> = HashMap::new();
-    let mut expected_counts: HashMap<usize, u32> = HashMap::new();
+    let mut true_counts= vec![0; 10];
+    let mut expected_counts= vec![0; 10];
     for (ind, digit) in formatted_number.chars().enumerate() {
-        *true_counts.entry(digit.to_digit(10).unwrap() as usize).or_insert(0) += 1;
-        *expected_counts.entry(ind).or_insert(0) += digit.to_digit(10).unwrap();
+        true_counts[digit.to_digit(10).unwrap() as usize] += 1;
+        expected_counts[ind] = digit.to_digit(10).unwrap();
     }
     // Check that they are equivalent
-    for (digit, value) in expected_counts.iter() {
-        let true_value = true_counts.get(digit).unwrap_or(&0);
-        if true_value != value {
-            return false;
-        }
-    }
-    true
+    true_counts == expected_counts
 }
 
 fn main() {
