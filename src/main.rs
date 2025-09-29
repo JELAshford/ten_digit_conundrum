@@ -1,18 +1,11 @@
 use itertools::{repeat_n, Itertools};
 
+#[derive(Default)]
 struct DigitVerifier {
     true_counts: [usize; 10],
     expected_counts: [usize; 10],
 }
-
 impl DigitVerifier {
-    fn new() -> Self {
-        Self {
-            true_counts: [0; 10],
-            expected_counts: [0; 10],
-        }
-    }
-
     fn verify(&mut self, digits: &[usize]) -> bool {
         self.true_counts.fill(0);
         self.expected_counts.fill(0);
@@ -27,7 +20,7 @@ impl DigitVerifier {
 }
 
 fn main() {
-    let mut verifier = DigitVerifier::new();
+    let mut verifier = DigitVerifier::default();
 
     repeat_n(0..=6, 10)
         .multi_cartesian_product()
