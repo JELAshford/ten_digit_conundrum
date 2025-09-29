@@ -1,16 +1,14 @@
 use itertools::Itertools;
 use rayon::prelude::*;
 
-fn verify_number(number: usize) -> bool {
-    let formatted_number = format!("{:0>10}", number);
+fn verify_number(digits: &[usize]) -> bool {
     // Extract the true and expected digit counts from the number
     let mut true_counts= vec![0; 10];
     let mut expected_counts= vec![0; 10];
-    for (ind, digit) in formatted_number.chars().enumerate() {
-        true_counts[digit.to_digit(10).unwrap() as usize] += 1;
-        expected_counts[ind] = digit.to_digit(10).unwrap();
+    for (ind, digit) in digits.iter().enumerate() {
+        true_counts[*digit] += 1;
+        expected_counts[ind] = *digit;
     }
-    // Check that they are equivalent
     true_counts == expected_counts
 }
 
@@ -19,9 +17,8 @@ fn main() {
     // Search for all valid 10 digit numbers, using only digits 0..=6
     std::iter::repeat(0..=6).take(10).multi_cartesian_product().par_bridge()
         .into_par_iter().for_each(|digits| {
-            let number = digits.iter().fold(0, |acc, &d| acc * 10 + d);
-            if verify_number(number) {
-                println!("Found valid number: {}", number);
+            if verify_number(&digits) {
+                println!("Found valid number: {}", digits.iter().fold(0, |acc, &d| acc * 10 + d));
             }
         });
 
@@ -41,7 +38,7 @@ mod tests {
 
     #[test]
     fn test_verify_number() {
-        assert!(!verify_number(1234567890)); // Should be invalid
-        assert!(verify_number(6210001000)); // Should be valid
+        assert!(!verify_number(&[1, 2, 3, 4, 5, 6, 7, 8, 9, 0])); // Should be invalid
+        assert!(verify_number(&[6, 2, 1, 0, 0, 0, 1, 0, 0, 0])); // Should be valid
     }
 }
