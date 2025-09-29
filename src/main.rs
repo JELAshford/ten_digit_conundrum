@@ -37,7 +37,7 @@ mod tests {
 
     #[test]
     fn test_verify_number() {
-        let mut verifier = DigitVerifier::new();
+        let mut verifier = DigitVerifier::default();
         assert!(!verifier.verify(&[1, 2, 3, 4, 5, 6, 7, 8, 9, 0])); // Should be invalid
         assert!(verifier.verify(&[6, 2, 1, 0, 0, 0, 1, 0, 0, 0])); // Should be valid
     }
