@@ -1,10 +1,8 @@
 use itertools::Itertools;
-use rayon::prelude::*;
 
 fn verify_number(digits: &[usize]) -> bool {
-    // Extract the true and expected digit counts from the number
-    let mut true_counts= vec![0; 10];
-    let mut expected_counts= vec![0; 10];
+    let mut true_counts = vec![0; 10];
+    let mut expected_counts = vec![0; 10];
     for (ind, digit) in digits.iter().enumerate() {
         true_counts[*digit] += 1;
         expected_counts[ind] = *digit;
@@ -13,23 +11,34 @@ fn verify_number(digits: &[usize]) -> bool {
 }
 
 fn main() {
-
     // Search for all valid 10 digit numbers, using only digits 0..=6
-    std::iter::repeat(0..=6).take(10).multi_cartesian_product().par_bridge()
-        .into_par_iter().for_each(|digits| {
+    std::iter::repeat(0..=6)
+        .take(10)
+        .multi_cartesian_product()
+        .for_each(|digits| {
             if verify_number(&digits) {
-                println!("Found valid number: {}", digits.iter().fold(0, |acc, &d| acc * 10 + d));
+                println!(
+                    "Found valid number: {}",
+                    digits.iter().fold(0, |acc, &d| acc * 10 + d)
+                );
             }
         });
 
-    // Exhaustive search of all 10 digit numbers (commented out for performance reasons)
-    // let valid_numbers = (1_000_000_000..10_000_000_000)
-    //     .into_par_iter().filter(|&number| verify_number(number))
-    //     .collect::<Vec<_>>();
-    // for number in valid_numbers {
-    //     println!("Found valid number: {}", number);
-    // }
-
+    // // Exhaustive search of all 10 digit numbers (commented out for performance reasons)
+    // (1_000_000_000_u64..10_000_000_000_u64)
+    //     .for_each(|digits| {
+    //         let digits = digits
+    //             .to_string()
+    //             .chars()
+    //             .map(|c| c.to_digit(10).unwrap() as usize)
+    //             .collect::<Vec<_>>();
+    //         if verify_number(&digits) {
+    //             println!(
+    //                 "Found valid number: {}",
+    //                 digits.iter().fold(0, |acc, &d| acc * 10 + d)
+    //             );
+    //         }
+    //     });
 }
 
 #[cfg(test)]
