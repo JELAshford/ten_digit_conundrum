@@ -1,4 +1,4 @@
-use itertools::Itertools;
+use itertools::{repeat_n, Itertools};
 
 fn verify_number(digits: &[usize]) -> bool {
     let mut true_counts = vec![0; 10];
@@ -11,8 +11,7 @@ fn verify_number(digits: &[usize]) -> bool {
 }
 
 fn main() {
-    std::iter::repeat(0..=6)
-        .take(10)
+    repeat_n(0..=6, 10)
         .multi_cartesian_product()
         .for_each(|digits| {
             if verify_number(&digits) {
